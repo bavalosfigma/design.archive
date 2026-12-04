@@ -6,6 +6,7 @@
     "intro": "Here we've collected stuff that means a lot to us—inspiration for how we got here. You'll find deep dives, little snippets, and random things that happen behind the scenes at Figma Design.",
     "applyLabel": "Apply Now",
     "historyTitle": "Figma History",
+    "historyIntro": "Since 2012, Figma has grown from a browser-based experiment into the platform where millions of designers and teams create together. These snapshots trace a few milestones along the way.",
     "history": [
       {
         "year": 2016,
@@ -75,6 +76,7 @@
       }
     ],
     "alumniTitle": "Alumni",
+    "alumniIntro": "Figma wouldn't be where it is today without some of the most talented people in the design world. We want to thank everyone who has been a part of making Figma what it is today.",
     "alumni": [
       "Chelsea White",
       "Jefferson Chang",

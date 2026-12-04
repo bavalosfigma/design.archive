@@ -212,7 +212,8 @@ function panelSegmentHtml(panel, { includeApplyId, clone = false } = {}) {
           w.color,
           panel.alumniTitle ?? "Alumni",
           panel.alumni ?? [],
-          site.contributors
+          site.contributors,
+          panel.alumniIntro
         );
       }
       const label = w.label

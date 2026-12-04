@@ -1,4 +1,5 @@
 import { firstName } from "./names.js";
+import { publicUrl } from "./public-url.js";
 import { slugify } from "./slug.js";
 
 export function subpageBackMarkup() {
@@ -16,7 +17,7 @@ export function gridItemMarkup(item, { highlightContributor } = {}) {
   return `
     <article class="grid-item" data-item-id="${item.id}">
       <a class="grid-item__media" href="#/i/${item.id}">
-        <img src="/${item.image}" alt="${item.title}" loading="lazy" />
+        <img src="${publicUrl(item.image)}" alt="${item.title}" loading="lazy" />
       </a>
       <p class="grid-item__title">${item.title}</p>
       <p class="grid-item__by">Submitted by ${byLine}</p>
@@ -55,7 +56,7 @@ export function renderItemDetail(item, contributor) {
         </div>
         <p class="item-detail__description">${item.description}</p>
         <div class="item-detail__image">
-          <img src="/${item.image}" alt="${item.title}" />
+          <img src="${publicUrl(item.image)}" alt="${item.title}" />
         </div>
       </header>
     </article>
@@ -64,7 +65,7 @@ export function renderItemDetail(item, contributor) {
 
 export function renderContributorPage(contributor, items, slug) {
   const avatar = contributor.avatar
-    ? `<img class="contributor__avatar" src="/${contributor.avatar}" alt="" />`
+    ? `<img class="contributor__avatar" src="${publicUrl(contributor.avatar)}" alt="" />`
     : `<div class="contributor__avatar contributor__avatar--placeholder" aria-hidden="true">${contributor.name.charAt(0)}</div>`;
 
   return `

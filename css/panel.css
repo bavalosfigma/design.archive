@@ -113,6 +113,15 @@
   min-height: 0;
 }
 
+.panel-block--history .history-intro {
+  flex-shrink: 0;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-about);
+  line-height: var(--line-height-about);
+  letter-spacing: var(--letter-spacing-meta);
+}
+
 .panel-block--history .history-body {
   display: flex;
   flex: 1;
@@ -266,8 +275,7 @@ a.panel-block--cta {
 }
 
 .panel-widget--clock,
-.panel-widget--wireframes,
-.panel-widget--alumni {
+.panel-widget--wireframes {
   width: 100%;
   aspect-ratio: 1 / 1;
   min-height: 0;
@@ -324,21 +332,35 @@ a.panel-block--cta {
 
 .panel-widget--alumni {
   grid-column: 1 / -1;
+  width: 100%;
+  box-sizing: border-box;
+  place-items: stretch;
+  height: auto;
+  aspect-ratio: auto;
+  min-height: 0;
+  max-height: none;
   padding: 0;
   background: var(--color-white);
+  overflow: visible;
 }
 
 .panel-alumni {
   display: flex;
   flex-direction: column;
-  min-height: 0;
-  height: 100%;
+  height: auto;
   padding: 16px;
   box-sizing: border-box;
   font-family: var(--font-sans);
   font-size: var(--font-size-meta);
   letter-spacing: var(--letter-spacing-meta);
   line-height: 1.1;
+}
+
+.panel-alumni__intro {
+  margin: 0 0 12px;
+  font-size: var(--font-size-about);
+  line-height: var(--line-height-about);
+  letter-spacing: var(--letter-spacing-meta);
 }
 
 .panel-alumni__index {
@@ -374,12 +396,10 @@ a.panel-block--cta {
 }
 
 .panel-alumni__list {
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
+  flex: none;
   margin: 0;
-  padding: 12px 0 0;
-  border-top: 1px solid var(--color-black);
+  padding: 0;
+  overflow: visible;
   font: inherit;
 }
 
@@ -427,14 +447,6 @@ a.panel-block--cta {
     background-color: var(--color-yellow);
   }
 
-  .panel-block--intro:hover {
-    background-color: var(--color-cyan);
-  }
-
-  .panel-block--history:hover {
-    background-color: var(--color-periwinkle);
-  }
-
   a.panel-block--cta:hover .panel-cta__label,
   a.panel-block--cta:focus-visible .panel-cta__label {
     transform: rotateX(var(--cta-iso-tilt)) rotateY(var(--cta-iso-yaw))
@@ -461,20 +473,6 @@ a.panel-block--cta {
   .panel-widget--wireframes:hover,
   .panel-widget--orange:hover {
     background-color: var(--color-mint);
-  }
-
-  .panel-widget--alumni:hover,
-  .panel-widget--white:hover {
-    background-color: var(--color-periwinkle);
-  }
-
-  .panel-alumni__range:not(:disabled):not([aria-selected="true"]):hover {
-    background-color: var(--color-mint);
-  }
-
-  .panel-alumni__range:not(:disabled)[aria-selected="true"]:hover {
-    background-color: var(--color-black);
-    color: var(--color-white);
   }
 }
 

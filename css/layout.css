@@ -12,14 +12,6 @@ body {
   color: var(--color-black);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  transition: background-color var(--transition-archive-hover-bg);
-}
-
-html:has(.archive:hover),
-html:has(.site-nav__filters:hover),
-body:has(.archive:hover),
-body:has(.site-nav__filters:hover) {
-  background-color: var(--color-mint);
 }
 
 body {

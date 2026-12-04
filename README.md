@@ -9,6 +9,25 @@ npm install
 npm run dev
 ```
 
+## Deploy (GitHub Pages)
+
+Pushes to `main` run [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml): install, production build, deploy to GitHub Pages.
+
+**One-time repo settings** (GitHub → **Settings** → **Pages**):
+
+1. **Build and deployment** → Source: **GitHub Actions** (not “Deploy from a branch”).
+2. After the first successful workflow run, the site is served at  
+   **https://bavalosfigma.github.io/design.archive/**
+
+**Preview the Pages build locally:**
+
+```bash
+GITHUB_PAGES=true npm run build
+npm run preview -- --base /design.archive/
+```
+
+If you rename the repository, update the `repoName` in `vite.config.js` to match the new repo slug.
+
 ## Navigation
 
 Hash routes (right pane only; left intro panel stays put):

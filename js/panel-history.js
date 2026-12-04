@@ -1,4 +1,5 @@
 import site from "../content/site.json";
+import { publicUrl } from "./public-url.js";
 
 function historyEntries() {
   return site.panel?.history ?? [];
@@ -16,7 +17,7 @@ function figureHtml(entry) {
   const alt = escapeHtml(entry.alt ?? "");
   const desc = escapeHtml(entry.description ?? "");
   return `<figure class="history-figure">
-    <img class="history-figure__img" src="${escapeHtml(encodeURI(entry.image))}" alt="${alt}" width="400" height="300" decoding="async" />
+    <img class="history-figure__img" src="${escapeHtml(encodeURI(publicUrl(entry.image)))}" alt="${alt}" width="400" height="300" decoding="async" />
     <figcaption class="history-figure__caption">${desc}</figcaption>
   </figure>`;
 }
@@ -37,9 +38,17 @@ export function historyBlockHtml(panel) {
     .join("");
 
   const title = escapeHtml(panel.historyTitle ?? "History");
+  const intro = escapeHtml(
+    panel.historyIntro ??
+      "Since 2012, Figma has grown from a browser-based experiment into the platform where millions of designers and teams create together. These snapshots trace a few milestones along the way."
+  );
+  const introMarkup = intro
+    ? `<p class="history-intro">${intro}</p>`
+    : "";
 
   return `<section class="panel-block panel-block--history" data-panel-history data-active-year="${defaultYear}">
     <h2 class="panel-section-title history-title">${title}</h2>
+    ${introMarkup}
     <div class="history-body">
       <div class="history-panel" role="tabpanel" aria-live="polite">${figureHtml(activeEntry)}</div>
     </div>

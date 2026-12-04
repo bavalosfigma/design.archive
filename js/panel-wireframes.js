@@ -53,7 +53,7 @@ const SHAPES = [
 const MAX_EDGES = Math.max(...SHAPES.map((s) => s.edges.length));
 
 const TILT_X = 0.42;
-const SPIN_MS = 0.00115;
+const SPIN_MS = 0.00055;
 const DRAG_ROT_Y = 0.014;
 const DRAG_TILT = 0.006;
 const TILT_MIN = -0.15;

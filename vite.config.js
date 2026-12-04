@@ -1,7 +1,18 @@
 import { defineConfig } from "vite";
 
-export default defineConfig({
-  root: ".",
-  publicDir: "public",
-  server: { port: 5173 },
+const repoName = "design.archive";
+
+export default defineConfig(({ mode }) => {
+  const forGithubPages =
+    mode === "production" && process.env.GITHUB_PAGES === "true";
+
+  return {
+    root: ".",
+    publicDir: "public",
+    base: forGithubPages ? `/${repoName}/` : "/",
+    build: {
+      outDir: "dist",
+    },
+    server: { port: 5173 },
+  };
 });
