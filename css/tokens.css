@@ -65,12 +65,14 @@
   --transition-archive-hover-bg: 380ms cubic-bezier(0.4, 0, 0.2, 1);
   --site-nav-bg: var(--color-gray);
   --site-nav-fg: var(--color-black);
-  --site-nav-top: 0;
+  --site-nav-top: 0px;
   --site-nav-pad-block: 14px;
   --site-nav-mark-height: 25px;
+  --site-nav-height: calc(
+    2 * var(--site-nav-pad-block) + var(--site-nav-mark-height)
+  );
   --site-nav-gap: 20px;
   --site-nav-offset: calc(
-    2 * var(--site-nav-pad-block) + var(--site-nav-mark-height) +
-      var(--site-nav-gap)
+    var(--site-nav-top) + var(--site-nav-height) + var(--site-nav-gap)
   );
 }

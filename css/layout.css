@@ -85,7 +85,8 @@ body {
   overscroll-behavior: contain;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  padding-top: var(--site-nav-offset);
+  /* Keep looping content clipped below the navigation gap. */
+  margin-top: var(--site-nav-offset);
   padding-bottom: calc(var(--scroll-end-pad) + var(--page-bottom-pad));
   visibility: visible;
   transform: translateX(0);

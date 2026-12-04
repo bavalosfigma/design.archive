@@ -53,8 +53,8 @@ export function renderItemDetail(item, contributor) {
             </p>
             ${team ? `<p class="item-detail__team">${team}</p>` : ""}
           </div>
+          <p class="item-detail__description">${item.description}</p>
         </div>
-        <p class="item-detail__description">${item.description}</p>
         <div class="item-detail__image">
           <img src="${publicUrl(item.image)}" alt="${item.title}" />
         </div>

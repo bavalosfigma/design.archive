@@ -33,6 +33,17 @@ const ARCHIVE_SHIFT_MS = 650;
 const PANEL_SLIDE_MS = 800;
 const DRAWER_MS = PANEL_SLIDE_MS;
 
+// Measure the rendered navigation, including font and responsive size changes.
+function syncNavHeight() {
+  document.documentElement.style.setProperty(
+    "--site-nav-height",
+    `${headerRoot.getBoundingClientRect().height}px`,
+  );
+}
+
+syncNavHeight();
+new ResizeObserver(syncNavHeight).observe(headerRoot);
+
 let panelAnimating = false;
 
 function shuffleArray(items) {
