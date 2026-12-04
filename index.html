@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Figma.Design — Archive</title>
+  </head>
+  <body>
+    <header class="site-nav" id="archive-header" data-mode="work">
+      <div class="site-nav__start">
+        <a class="site-logo" href="#/work" aria-label="Figma Design home">
+          <img
+            class="site-logo__mark"
+            src="/logo.svg"
+            alt=""
+            width="216"
+            height="111"
+            decoding="async"
+          />
+        </a>
+        <button
+          type="button"
+          class="nav-about"
+          id="panel-toggle"
+          data-panel-toggle
+          aria-expanded="true"
+          aria-controls="panel"
+        >
+          <span class="nav-about__arrow" aria-hidden="true">←</span>
+          <span class="nav-about__label">Hide</span>
+        </button>
+      </div>
+      <nav class="site-nav__filters" aria-label="Sections">
+        <ul class="archive__nav" id="nav"></ul>
+        <a class="nav-apply" href="#apply" id="nav-apply">Apply Now</a>
+      </nav>
+    </header>
+
+    <div class="app">
+      <aside class="panel" id="panel" aria-label="Intro"></aside>
+
+      <main class="archive">
+        <div class="archive__body">
+          <div class="archive__view" id="view"></div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
